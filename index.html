@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Crowdfunding Campaign Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #f8fbff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .input-section {
+            margin-bottom: 50px;
+        }
+
+        .input-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-card h2 {
+            color: #1e3a8a;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1e40af;
+            box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 18px 32px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+            margin-top: 10px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(30, 58, 138, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .results-section {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .results-section h2 {
+            color: #1e3a8a;
+            font-size: 1.8rem;
+            margin-bottom: 35px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 30px;
+            border-radius: 14px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-color: #1e40af;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            color: #334155;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 15px;
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1e40af;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-left: 8px;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e40af 0%, #1e3a8a 100%);
+            border-radius: 10px;
+            transition: width 0.8s ease;
+            width: 0%;
+        }
+
+        .card-description {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .recommendations-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding: 35px;
+            border-radius: 14px;
+            border: 2px solid #93c5fd;
+        }
+
+        .recommendations-card h3 {
+            color: #1e3a8a;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .recommendations-card ul {
+            list-style: none;
+        }
+
+        .recommendations-card li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #334155;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .recommendations-card li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #1e40af;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .input-card {
+                padding: 25px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .score-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Real Estate Crowdfunding Campaign Builder</h1>
+            <p class="subtitle">Create a compelling crowdfunding campaign for your real estate project in minutes</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-card">
+                <h2>Project Details</h2>
+                
+                <div class="form-group">
+                    <label for="projectName">Project Name</label>
+                    <input type="text" id="projectName" placeholder="e.g., Downtown Mixed-Use Development">
+                </div>
+
+                <div class="form-group">
+                    <label for="fundingGoal">Funding Goal ($)</label>
+                    <input type="number" id="fundingGoal" placeholder="e.g., 500000" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="minInvestment">Minimum Investment ($)</label>
+                    <input type="number" id="minInvestment" placeholder="e.g., 1000" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="expectedReturn">Expected Annual Return (%)</label>
+                    <input type="number" id="expectedReturn" placeholder="e.g., 12" min="0" max="100" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDuration">Project Duration (months)</label>
+                    <input type="number" id="projectDuration" placeholder="e.g., 24" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="propertyType">Property Type</label>
+                    <select id="propertyType">
+                        <option value="">Select property type</option>
+                        <option value="residential">Residential</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="mixed-use">Mixed-Use</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="retail">Retail</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="e.g., Austin, Texas">
+                </div>
+
+                <div class="form-group">
+                    <label for="projectDescription">Project Description</label>
+                    <textarea id="projectDescription" rows="4" placeholder="Describe your real estate project, its unique features, and why investors should be excited..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="riskFactors">Risk Factors</label>
+                    <textarea id="riskFactors" rows="3" placeholder="List potential risks (market conditions, construction delays, etc.)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="exitStrategy">Exit Strategy</label>
+                    <textarea id="exitStrategy" rows="3" placeholder="How will investors receive returns? (e.g., refinancing, sale, rental income)"></textarea>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">Generate Campaign Analysis</button>
+            </div>
+        </section>
+
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2>Campaign Performance Analysis</h2>
+            
+            <div class="cards-grid">
+                <div class="stat-card">
+                    <div class="card-icon">📊</div>
+                    <h3>Campaign Strength</h3>
+                    <div class="score-display">
+                        <div class="score-number" id="campaignScore">0</div>
+                        <div class="score-label">/ 100</div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="scoreFill"></div>
+                    </div>
+                    <p class="card-description" id="scoreDescription"></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">👥</div>
+                    <h3>Potential Investors</h3>
+                    <div class="score-display">
+                        <div class="score-number" id="investorCount">0</div>
+                        <div class="score-label">investors</div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="investorFill"></div>
+                    </div>
+                    <p class="card-description" id="investorDescription"></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">💰</div>
+                    <h3>Investment Appeal</h3>
+                    <div class="score-display">
+                        <div class="score-number" id="appealRating">0</div>
+                        <div class="score-label">/ 10</div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="appealFill"></div>
+                    </div>
+                    <p class="card-description" id="appealDescription"></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">⏱️</div>
+                    <h3>Funding Timeline</h3>
+                    <div class="score-display">
+                        <div class="score-number" id="timelineEstimate">0</div>
+                        <div class="score-label">days</div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="timelineFill"></div>
+                    </div>
+                    <p class="card-description" id="timelineDescription"></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Risk Rating</h3>
+                    <div class="score-display">
+                        <div class="score-number" id="riskRating">0</div>
+                        <div class="score-label">/ 10</div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="riskFill"></div>
+                    </div>
+                    <p class="card-description" id="riskDescription"></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="card-icon">📈</div>
+                    <h3>ROI Attractiveness</h3>
+                    <div class="score-display">
+                        <div class="score-number" id="roiScore">0</div>
+                        <div class="score-label">/ 100</div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="roiFill"></div>
+                    </div>
+                    <p class="card-description" id="roiDescription"></p>
+                </div>
+            </div>
+
+            <div class="recommendations-card">
+                <h3>Campaign Improvement Recommendations</h3>
+                <ul id="recommendationsList"></ul>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('generateBtn').addEventListener('click', generateAnalysis);
+
+        document.querySelectorAll('input, select, textarea').forEach(element => {
+            element.addEventListener('input', function() {
+                if (document.getElementById('resultsSection').style.display === 'block') {
+                    generateAnalysis();
+                }
+            });
+        });
+
+        function generateAnalysis() {
+            const projectName = document.getElementById('projectName').value;
+            const fundingGoal = parseFloat(document.getElementById('fundingGoal').value) || 0;
+            const minInvestment = parseFloat(document.getElementById('minInvestment').value) || 0;
+            const expectedReturn = parseFloat(document.getElementById('expectedReturn').value) || 0;
+            const projectDuration = parseFloat(document.getElementById('projectDuration').value) || 0;
+            const propertyType = document.getElementById('propertyType').value;
+            const location = document.getElementById('location').value;
+            const projectDescription = document.getElementById('projectDescription').value;
+            const riskFactors = document.getElementById('riskFactors').value;
+            const exitStrategy = document.getElementById('exitStrategy').value;
+
+            const completionScore = calculateCompletionScore(
+                projectName, fundingGoal, minInvestment, expectedReturn, 
+                projectDuration, propertyType, location, projectDescription, 
+                riskFactors, exitStrategy
+            );
+
+            if (completionScore < 50) {
+                alert('Please fill in more details to generate a comprehensive analysis.');
+                return;
+            }
+
+            const campaignScore = calculateCampaignScore(
+                fundingGoal, minInvestment, expectedReturn, projectDuration, 
+                propertyType, projectDescription, riskFactors, exitStrategy
+            );
+
+            const investorCount = estimateInvestors(fundingGoal, minInvestment, campaignScore);
+            
+            const appealRating = calculateAppealRating(expectedReturn, projectDuration, propertyType, projectDescription);
+            
+            const timelineEstimate = estimateTimeline(fundingGoal, campaignScore, appealRating);
+            
+            const riskRating = calculateRiskRating(expectedReturn, projectDuration, riskFactors, propertyType);
+            
+            const roiScore = calculateROIScore(expectedReturn, projectDuration, riskRating);
+
+            updateDisplay(campaignScore, investorCount, appealRating, timelineEstimate, riskRating, roiScore);
+            
+            generateRecommendations(campaignScore, fundingGoal, minInvestment, expectedReturn, 
+                                  projectDescription, riskFactors, exitStrategy, propertyType);
+
+            document.getElementById('resultsSection').style.display = 'block';
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function calculateCompletionScore(projectName, fundingGoal, minInvestment, expectedReturn, 
+                                         projectDuration, propertyType, location, projectDescription, 
+                                         riskFactors, exitStrategy) {
+            let score = 0;
+            if (projectName) score += 10;
+            if (fundingGoal > 0) score += 10;
+            if (minInvestment > 0) score += 10;
+            if (expectedReturn > 0) score += 10;
+            if (projectDuration > 0) score += 10;
+            if (propertyType) score += 10;
+            if (location) score += 10;
+            if (projectDescription && projectDescription.length > 50) score += 10;
+            if (riskFactors && riskFactors.length > 30) score += 10;
+            if (exitStrategy && exitStrategy.length > 30) score += 10;
+            return score;
+        }
+
+        function calculateCampaignScore(fundingGoal, minInvestment, expectedReturn, projectDuration, 
+                                       propertyType, projectDescription, riskFactors, exitStrategy) {
+            let score = 50;
+
+            if (minInvestment > 0 && minInvestment <= 5000) score += 10;
+            else if (minInvestment > 5000 && minInvestment <= 10000) score += 7;
+            else if (minInvestment > 10000) score += 3;
+
+            if (expectedReturn >= 8 && expectedReturn <= 15) score += 15;
+            else if (expectedReturn >= 6 && expectedReturn < 8) score += 10;
+            else if (expectedReturn > 15 && expectedReturn <= 20) score += 12;
+            else if (expectedReturn > 20) score += 5;
+
+            if (projectDuration >= 12 && projectDuration <= 36) score += 10;
+            else if (projectDuration > 36 && projectDuration <= 60) score += 7;
+            else if (projectDuration < 12) score += 5;
+
+            const propertyTypeBonus = {
+                'residential': 8,
+                'mixed-use': 10,
+                'commercial': 7,
+                'retail': 6,
+                'industrial': 7
+            };
+            score += propertyTypeBonus[propertyType] || 0;
+
+            if (projectDescription && projectDescription.length > 100) score += 8;
+            else if (projectDescription && projectDescription.length > 50) score += 5;
+
+            if (riskFactors && riskFactors.length > 50) score += 4;
+            if (exitStrategy && exitStrategy.length > 50) score += 5;
+
+            return Math.min(score, 100);
+        }
+
+        function estimateInvestors(fundingGoal, minInvestment, campaignScore) {
+            if (minInvestment === 0) return 0;
+            
+            const baseInvestors = Math.ceil(fundingGoal / minInvestment);
+            const multiplier = 0.5 + (campaignScore / 100) * 1.5;
+            
+            return Math.round(baseInvestors * multiplier);
+        }
+
+        function calculateAppealRating(expectedReturn, projectDuration, propertyType, projectDescription) {
+            let rating = 5;
+
+            if (expectedReturn >= 10 && expectedReturn <= 15) rating += 2;
+            else if (expectedReturn >= 8 && expectedReturn < 10) rating += 1.5;
+            else if (expectedReturn > 15 && expectedReturn <= 20) rating += 1;
+
+            if (projectDuration >= 12 && projectDuration <= 24) rating += 1.5;
+            else if (projectDuration > 24 && projectDuration <= 36) rating += 1;
+
+            const propertyAppeal = {
+                'residential': 1,
+                'mixed-use': 1.5,
+                'commercial': 1,
+                'retail': 0.5,
+                'industrial': 0.8
+            };
+            rating += propertyAppeal[propertyType] || 0;
+
+            if (projectDescription && projectDescription.length > 150) rating += 1;
+
+            return Math.min(Math.round(rating * 10) / 10, 10);
+        }
+
+        function estimateTimeline(fundingGoal, campaignScore, appealRating) {
+            let baseDays = 90;
+
+            if (fundingGoal < 100000) baseDays = 30;
+            else if (fundingGoal < 500000) baseDays = 60;
+            else if (fundingGoal < 1000000) baseDays = 90;
+            else baseDays = 120;
+
+            const scoreMultiplier = 1 - (campaignScore / 200);
+            const appealMultiplier = 1 - (appealRating / 20);
+
+            const estimatedDays = baseDays * scoreMultiplier * appealMultiplier;
+
+            return Math.max(Math.round(estimatedDays), 14);
+        }
+
+        function calculateRiskRating(expectedReturn, projectDuration, riskFactors, propertyType) {
+            let risk = 5;
+
+            if (expectedReturn > 15) risk += 2;
+            else if (expectedReturn > 20) risk += 3;
+            else if (expectedReturn < 8) risk -= 1;
+
+            if (projectDuration > 36) risk += 1.5;
+            else if (projectDuration < 12) risk += 1;
+
+            const propertyRisk = {
+                'residential': -0.5,
+                'mixed-use': 0,
+                'commercial': 0.5,
+                'retail': 1,
+                'industrial': 0.8
+            };
+            risk += propertyRisk[propertyType] || 0;
+
+            if (!riskFactors || riskFactors.length < 30) risk += 1.5;
+
+            return Math.max(1, Math.min(Math.round(risk * 10) / 10, 10));
+        }
+
+        function calculateROIScore(expectedReturn, projectDuration, riskRating) {
+            let score = 50;
+
+            const returnScore = Math.min(expectedReturn * 3, 40);
+            score += returnScore;
+
+            if (projectDuration <= 24) score += 15;
+            else if (projectDuration <= 36) score += 10;
+            else score += 5;
+
+            const riskPenalty = (riskRating - 5) * 3;
+            score -= riskPenalty;
+
+            return Math.max(0, Math.min(Math.round(score), 100));
+        }
+
+        function updateDisplay(campaignScore, investorCount, appealRating, timelineEstimate, riskRating, roiScore) {
+            document.getElementById('campaignScore').textContent = campaignScore;
+            updateBar('scoreFill', campaignScore);
+            document.getElementById('scoreDescription').textContent = getScoreDescription(campaignScore);
+
+            document.getElementById('investorCount').textContent = investorCount;
+            const investorPercent = Math.min((investorCount / 100) * 100, 100);
+            updateBar('investorFill', investorPercent);
+            document.getElementById('investorDescription').textContent = getInvestorDescription(investorCount);
+
+            document.getElementById('appealRating').textContent = appealRating.toFixed(1);
+            updateBar('appealFill', appealRating * 10);
+            document.getElementById('appealDescription').textContent = getAppealDescription(appealRating);
+
+            document.getElementById('timelineEstimate').textContent = timelineEstimate;
+            const timelinePercent = Math.max(0, 100 - (timelineEstimate / 120 * 100));
+            updateBar('timelineFill', timelinePercent);
+            document.getElementById('timelineDescription').textContent = getTimelineDescription(timelineEstimate);
+
+            document.getElementById('riskRating').textContent = riskRating.toFixed(1);
+            updateBar('riskFill', riskRating * 10);
+            document.getElementById('riskDescription').textContent = getRiskDescription(riskRating);
+
+            document.getElementById('roiScore').textContent = roiScore;
+            updateBar('roiFill', roiScore);
+            document.getElementById('roiDescription').textContent = getROIDescription(roiScore);
+        }
+
+        function updateBar(elementId, percentage) {
+            setTimeout(() => {
+                document.getElementById(elementId).style.width = percentage + '%';
+            }, 100);
+        }
+
+        function getScoreDescription(score) {
+            if (score >= 80) return 'Excellent campaign structure with strong fundamentals';
+            if (score >= 60) return 'Good campaign foundation with room for improvement';
+            if (score >= 40) return 'Adequate campaign but needs enhancement';
+            return 'Campaign needs significant improvement';
+        }
+
+        function getInvestorDescription(count) {
+            if (count >= 100) return 'High investor interest expected';
+            if (count >= 50) return 'Moderate to strong investor pool anticipated';
+            if (count >= 20) return 'Modest investor participation expected';
+            return 'Limited investor reach projected';
+        }
+
+        function getAppealDescription(rating) {
+            if (rating >= 8) return 'Highly attractive to investors';
+            if (rating >= 6) return 'Moderately appealing investment opportunity';
+            if (rating >= 4) return 'Average investment appeal';
+            return 'Below average investment attractiveness';
+        }
+
+        function getTimelineDescription(days) {
+            if (days <= 30) return 'Fast funding timeline expected';
+            if (days <= 60) return 'Moderate funding period anticipated';
+            if (days <= 90) return 'Standard crowdfunding timeline';
+            return 'Extended funding period likely needed';
+        }
+
+        function getRiskDescription(rating) {
+            if (rating >= 7) return 'Higher risk profile requiring careful consideration';
+            if (rating >= 5) return 'Moderate risk level typical for real estate';
+            if (rating >= 3) return 'Lower risk investment opportunity';
+            return 'Conservative risk profile';
+        }
+
+        function getROIDescription(score) {
+            if (score >= 75) return 'Exceptional return potential for investors';
+            if (score >= 50) return 'Solid return expectations';
+            if (score >= 25) return 'Modest return potential';
+            return 'Limited return attractiveness';
+        }
+
+        function generateRecommendations(campaignScore, fundingGoal, minInvestment, expectedReturn, 
+                                        projectDescription, riskFactors, exitStrategy, propertyType) {
+            const recommendations = [];
+
+            if (campaignScore < 70) {
+                recommendations.push('Enhance your campaign details to improve overall strength and credibility');
+            }
+
+            if (minInvestment > 10000) {
+                recommendations.push('Consider lowering minimum investment to attract more everyday investors');
+            }
+
+            if (expectedReturn < 8) {
+                recommendations.push('Review return projections as current rates may not attract sufficient investor interest');
+            } else if (expectedReturn > 20) {
+                recommendations.push('Very high returns may raise skepticism - ensure projections are well-documented');
+            }
+
+            if (!projectDescription || projectDescription.length < 100) {
+                recommendations.push('Expand project description with more compelling details about location, amenities, and market opportunity');
+            }
+
+            if (!riskFactors || riskFactors.length < 50) {
+                recommendations.push('Provide comprehensive risk disclosure to build investor trust and transparency');
+            }
+
+            if (!exitStrategy || exitStrategy.length < 50) {
+                recommendations.push('Detail a clear exit strategy showing exactly how and when investors will receive returns');
+            }
+
+            if (fundingGoal > 1000000 && minInvestment < 5000) {
+                recommendations.push('For large funding goals, consider tiered investment levels with different benefits');
+            }
+
+            if (!propertyType) {
+                recommendations.push('Specify property type to help investors understand the investment category');
+            }
+
+            recommendations.push('Add high-quality visuals including site photos, architectural renderings, and market analysis charts');
+            recommendations.push('Include team credentials highlighting relevant real estate development experience');
+            recommendations.push('Provide detailed financial projections including construction timeline and budget breakdown');
+
+            const list = document.getElementById('recommendationsList');
+            list.innerHTML = '';
+            recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.textContent = rec;
+                list.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
